@@ -96,10 +96,10 @@ const ink = ([r, g, b], i) => {
   const q = [r, g, b].map(v => Math.min(255, Math.round(v * fade * 1.12)))
   return Math.max(...q) < 50 ? null : q
 }
-const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 18 + 0.18 * Math.max(...q) // too close to tell apart on one thin character
+const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 26 + 0.22 * Math.max(...q) // too close to tell apart on one thin character
 const alike = (a, b) => a === b || (!!a && !!b && a[0] === b[0] && near(a[1], b[1]))
 const cls = q => { // the nearest colour already in use, or a new one
-  let best = null, bd = 8 + 0.07 * Math.max(...q)
+  let best = null, bd = 14 + 0.11 * Math.max(...q)
   for (const [p, name] of pal) { const d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); if (d < bd) { bd = d; best = name } }
   if (!best) pal.set(q, best = 'c' + pal.size.toString(36))
   return best
@@ -171,9 +171,9 @@ const fixed = backs[0].map((c, i) => (backs.every(b => same(b[i], c)) ? c : null
 const dark = (c, i) => !c || !ink(c[1], i)
 const scenery = print(fixed)
 const water = strip('w', slow, u => film(u, 'back').map((c, i) => (fixed[i] || dark(c, i) && backs.every(b => dark(b[i], i)) ? undefined : c ?? 0)))
-// the jumps and the tongues at 14 frames a second, the rest at 5
+// the jumps and the tongues at 10 frames a second, the rest at 5
 const busy = u => [[2.5, 3.9], [4.6, 5.8], [6, 7.9], [8.6, 9.9], [10.4, 11.6], [12.6, 14.2], [15.2, 16.5]].some(([a, b]) => u >= a && u < b)
-const life = strip('m', range(1 / 14).filter((u, i) => busy(u) || i % 3 === 0), u => film(u, 'front'), u => film(u, 'back'))
+const life = strip('m', range(1 / 10).filter((u, i) => busy(u) || i % 2 === 0), u => film(u, 'front'), u => film(u, 'back'))
 
 const fonts = JSON.parse(readFileSync(fontsFile, 'utf8'))
 const lines = ['a frog, a pond at night,|and the projects around it.', 'I work hard now, so that|later I barely have to.', 'things should run|on their own.']
