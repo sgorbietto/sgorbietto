@@ -6,6 +6,8 @@ Sysadmin. I look after systems, networks and security, and I write the code it t
 
 **[tail](https://github.com/sgorbietto/0effort_tail)** &nbsp;Start on one PC, carry on from another as if nothing happened: workspace, memory and Claude Code sessions, synced and encrypted, on your own server.
 
+**zeropivot** *(in development)* &nbsp;A private, self-hosted OSINT platform: start from one clue, pivot to the next, keep every case apart.
+
 ### Around the pond
 
 | [Forg's pond](https://0effort.cloud) | [Forest pond](https://0effort.cloud/warehouse/forest-pond/) | [Feathered in Green](https://0effort.cloud/warehouse/feathered-in-green/) | [Window Seat](https://0effort.cloud/warehouse/window-seat/) |
